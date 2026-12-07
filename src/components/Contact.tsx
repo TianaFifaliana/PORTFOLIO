@@ -11,12 +11,28 @@ const phones = ['+261 33 60 59242', '+261 38 69 99621']
 export function Contact() {
   const reduce = useReducedMotion()
   const [form, setForm] = useState({ name: '', email: '', message: '' })
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
 
-  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    const subject = encodeURIComponent(`Portfolio — message de ${form.name}`)
-    const body = encodeURIComponent(`${form.message}\n\n${form.name}\n${form.email}`)
-    window.location.href = `mailto:${email}?subject=${subject}&body=${body}`
+    setStatus('sending')
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${email}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
+          message: form.message,
+          _subject: `Portfolio - message de ${form.name}`,
+        }),
+      })
+      if (!res.ok) throw new Error('send failed')
+      setStatus('sent')
+      setForm({ name: '', email: '', message: '' })
+    } catch {
+      setStatus('error')
+    }
   }
 
   return (
@@ -173,12 +189,19 @@ export function Contact() {
             <div className="relative mt-8 flex flex-wrap items-center gap-4">
               <button
                 type="submit"
-                className="group inline-flex w-full items-center justify-center gap-3 rounded-full bg-gradient-to-r from-lavender to-electric px-7 py-4 text-sm font-semibold text-midnight shadow-lg shadow-lavender/25 transition-all hover:-translate-y-0.5 hover:shadow-electric/40 sm:w-auto"
+                disabled={status === 'sending'}
+                className="group inline-flex w-full items-center justify-center gap-3 rounded-full bg-gradient-to-r from-lavender to-electric px-7 py-4 text-sm font-semibold text-midnight shadow-lg shadow-lavender/25 transition-all hover:-translate-y-0.5 hover:shadow-electric/40 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
               >
-                Envoyer le message
+                {status === 'sending' ? 'Envoi...' : 'Envoyer le message'}
                 <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </button>
-              <span className="font-mono text-[0.65rem] uppercase tracking-[0.2em] text-muted/60">Réponse sous 48h</span>
+              <span className="font-mono text-[0.65rem] uppercase tracking-[0.2em] text-muted/60">
+                {status === 'sent'
+                  ? 'Message envoyé. Merci !'
+                  : status === 'error'
+                    ? "Échec de l'envoi. Réessayez ou écrivez directement."
+                    : 'Réponse sous 48h'}
+              </span>
             </div>
           </form>
         </Reveal>
