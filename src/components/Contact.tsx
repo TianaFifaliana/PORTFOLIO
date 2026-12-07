@@ -7,6 +7,7 @@ import { hoverLift } from '../lib/motion'
 
 const email = 'fifalianatiana4@gmail.com'
 const phones = ['+261 33 60 59242', '+261 38 69 99621']
+const web3formsKey = '42a69977-ce63-4b2f-8dfb-a80d71dfc455'
 
 export function Contact() {
   const reduce = useReducedMotion()
@@ -17,17 +18,20 @@ export function Contact() {
     event.preventDefault()
     setStatus('sending')
     try {
-      const res = await fetch(`https://formsubmit.co/ajax/${email}`, {
+      const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
+          access_key: web3formsKey,
           name: form.name,
           email: form.email,
           message: form.message,
-          _subject: `Portfolio - message de ${form.name}`,
+          subject: `Portfolio - message de ${form.name}`,
+          from_name: 'Portfolio',
         }),
       })
-      if (!res.ok) throw new Error('send failed')
+      const data = await res.json()
+      if (!res.ok || !data.success) throw new Error('send failed')
       setStatus('sent')
       setForm({ name: '', email: '', message: '' })
     } catch {
