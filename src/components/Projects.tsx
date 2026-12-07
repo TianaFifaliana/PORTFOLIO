@@ -77,6 +77,16 @@ function ProjectSlide({ project, index, total, active, staticView = false, onOpe
                 preload={active ? 'auto' : 'metadata'}
                 className="max-h-[32vh] w-full rounded-xl border border-lilac/10 bg-deep object-contain sm:max-h-[40vh] lg:max-h-[58vh]"
               />
+            ) : project.previewText ? (
+              <div className={`relative flex aspect-video w-full items-center overflow-hidden rounded-xl border border-lilac/15 bg-gradient-to-br p-6 sm:p-8 ${project.accent}`}>
+                <div aria-hidden className="hero-grid absolute inset-0" />
+                <div className="relative w-full">
+                  <p className="eyebrow text-lavender">Aperçu du projet</p>
+                  <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-silver/85 sm:text-base">
+                    {project.previewText}
+                  </p>
+                </div>
+              </div>
             ) : (
               <div className={`relative flex aspect-video w-full flex-col items-center justify-center overflow-hidden rounded-xl border border-dashed border-lilac/20 bg-gradient-to-br p-6 ${project.accent}`}>
                 <div aria-hidden className="hero-grid absolute inset-0" />
@@ -149,6 +159,12 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
             preload="metadata"
             className="mt-7 max-h-[50vh] w-full rounded-xl border border-lilac/15 bg-deep object-contain"
           />
+        ) : project.previewText ? (
+          <div className={`mt-7 flex w-full rounded-xl border border-lilac/15 bg-gradient-to-br p-6 sm:p-8 ${project.accent}`}>
+            <p className="whitespace-pre-line text-sm leading-relaxed text-silver/85 sm:text-base">
+              {project.previewText}
+            </p>
+          </div>
         ) : (
           <div className={`mt-7 flex aspect-video w-full items-center justify-center rounded-xl border border-dashed border-lilac/20 bg-gradient-to-br p-4 ${project.accent}`}>
             <span className="eyebrow rounded-full border border-lilac/15 bg-midnight/60 px-3 py-2 backdrop-blur-sm">Image / maquette à venir</span>

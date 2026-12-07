@@ -1,6 +1,7 @@
 ﻿import cvFile from '../assets/CV_Rakotoarizao_Tiana_Fifaliana.pdf.pdf?url'
 import appTextileVideo from '../assets/AppTextile.mp4'
 import deliveryVideo from '../assets/AppLivraison.mp4'
+import pharmaGestVideo from '../assets/PharmaGest.mp4'
 
 export const cvUrl = cvFile
 export const cvFileName = 'CV_Rakotoarizao_Tiana_Fifaliana.pdf'
@@ -14,6 +15,7 @@ export type Project = {
   github?: string
   accent: string
   video?: string
+  previewText?: string
 }
 
 export const navItems = [
@@ -79,6 +81,7 @@ export const projects: Project[] = [
       'Espace provisoire pour les détails du projet PharmaGest. Documentez les fonctionnalités, le rôle et les choix techniques vérifiés dès qu’ils seront disponibles.',
     tags: [],
     accent: 'from-lilac/14 via-lavender/5 to-transparent',
+    video: pharmaGestVideo,
   },
   {
     id: 'delivery-app',
@@ -95,41 +98,49 @@ export const projects: Project[] = [
     id: 'apprencontre',
     name: 'AppRencontre',
     summary:
-      'Application de rencontres et de socialisation. Résumé provisoire modifiable en attente des notes confirmées sur les fonctionnalités et la réalisation.',
+      "AppRencontre est un projet d'application dédié aux rencontres en ligne. Il vise à permettre aux utilisateurs de créer leur profil, découvrir d'autres personnes, exprimer leur intérêt et échanger avec les personnes avec lesquelles ils ont une affinité.",
     details:
-      'Espace provisoire pour les détails du projet AppRencontre. Ajoutez ici le contexte produit vérifié et les points forts de la réalisation.',
-    tags: [],
+      "Domaine : Réseau social et rencontres. Technologies : JSP. Objectif : Créer un espace numérique favorisant les rencontres et les échanges entre utilisateurs.",
+    tags: ['JSP'],
     accent: 'from-lavender/12 via-electric/5 to-transparent',
+    previewText:
+      "Domaine : Réseau social et rencontres\nTechnologies : JSP\nObjectif : Créer un espace numérique favorisant les rencontres et les échanges entre utilisateurs.",
   },
   {
     id: 'smartfokontany',
     name: 'SmartFokontany',
     summary:
-      'Initiative de modernisation numérique des services des fokontany à Madagascar. Résumé provisoire modifiable en attente des détails confirmés.',
+      "SmartFokontany 2035 est un projet visant à moderniser la gestion administrative des fokontany à Madagascar. La solution facilite les échanges entre les citoyens et l'administration grâce aux signalements, à l'identification numérique par QR code et aux paiements électroniques.",
     details:
-      'Espace provisoire pour les détails du projet SmartFokontany. Précisez les objectifs, les parties prenantes et le périmètre de la solution dès validation.',
-    tags: [],
+      "Domaine : Administration publique et Smart City. Technologies : Node.js, Java/JSP, MySQL. Objectif : Digitaliser les services administratifs et améliorer la communication entre citoyens et responsables locaux.",
+    tags: ['Node.js', 'Java/JSP', 'MySQL'],
     accent: 'from-electric/14 via-lavender/5 to-transparent',
+    previewText:
+      "Domaine : Administration publique et Smart City\nTechnologies : Node.js, Java/JSP, MySQL\nObjectif : Digitaliser les services administratifs et améliorer la communication entre citoyens et responsables locaux.",
   },
   {
     id: 'tantsahaconnect',
-    name: 'TantsahaConnect',
+    name: 'Tantsaha Connect',
     summary:
-      'Plateforme numérique destinée aux agriculteurs. Résumé provisoire modifiable, à compléter avec les informations confirmées.',
+      'Tantsaha Connect est une plateforme numérique destinée à accompagner les agriculteurs malgaches dans leurs activités quotidiennes. Elle leur permet d’accéder à des informations agricoles, de consulter un calendrier cultural, de suivre la météo et de recevoir des conseils et alertes pour améliorer leur production.',
     details:
-      'Espace provisoire pour les détails du projet TantsahaConnect. Ajoutez les cas d’usage vérifiés, les notes d’architecture et l’impact après confirmation.',
-    tags: [],
+      'Domaine : Agriculture et technologie. Technologies : React, React Native, Node.js, MySQL. Objectif : Faciliter l’accès à l’information agricole et moderniser les pratiques agricoles.',
+    tags: ['React', 'React Native', 'Node.js', 'MySQL'],
     accent: 'from-lavender/12 via-electric/5 to-transparent',
+    previewText:
+      "Domaine : Agriculture et technologie\nTechnologies : React, React Native, Node.js, MySQL\nObjectif : Faciliter l'accès à l'information agricole et moderniser les pratiques agricoles.",
   },
   {
     id: 'reservsalle',
     name: 'ReservSalle',
     summary:
-      'Système de disponibilité et de réservation de salles. Résumé provisoire modifiable en attente des spécifications confirmées.',
+      'ReservSalle est une application web conçue pour faciliter la gestion et la réservation des salles au sein d\'un établissement universitaire. Elle permet de consulter les disponibilités, de réserver des créneaux horaires et de mieux organiser l\'utilisation des espaces.',
     details:
-      'Espace provisoire pour les détails du projet ReservSalle. Remplacez ce texte par les besoins validés, les détails d’implémentation et les résultats.',
-    tags: [],
+      'Domaine : Éducation et gestion universitaire. Technologies : HTML, CSS, PHP, MySQL. Objectif : Simplifier la réservation des salles et éviter les conflits de planning.',
+    tags: ['HTML', 'CSS', 'PHP', 'MySQL'],
     accent: 'from-electric/14 via-lavender/5 to-transparent',
+    previewText:
+      "Domaine : Éducation et gestion universitaire\nTechnologies : HTML, CSS, PHP, MySQL\nObjectif : Simplifier la réservation des salles et éviter les conflits de planning.",
   },
 ]
 
