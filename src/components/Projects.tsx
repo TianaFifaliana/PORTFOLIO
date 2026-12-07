@@ -172,14 +172,10 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
         )}
         <p className="mt-7 leading-relaxed text-silver/70">{project.details}</p>
         <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-lilac/12 pt-5">
-          {project.github ? (
+          {project.github && (
             <a href={project.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm font-medium text-lilac transition-colors hover:text-electric">
               <FolderGit2 className="h-4 w-4" /> GitHub
             </a>
-          ) : (
-            <span className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.18em] text-muted uppercase">
-              <FolderGit2 className="h-4 w-4" /> Lien GitHub à venir
-            </span>
           )}
           <span className="text-sm text-muted">Technologies : {project.tags.length ? project.tags.join(', ') : 'non confirmées'}</span>
         </div>
